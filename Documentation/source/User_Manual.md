@@ -4,8 +4,8 @@ subtitle: A Step-by-Step Guide for Students
 header: Nextudy User Manual
 institution:
   - Cleveland State University
-  - Software Engineering Course Project
-  - <span class="placeholder">[Course number and section — to be completed by the team]</span>
+  - Course Project
+  - CIS 434 / CIS 534 / EEC 521 — Software Engineering, Fall 2026
 cover:
   - Version 1.0 — December 3, 2026
   - For students using Nextudy in a web browser

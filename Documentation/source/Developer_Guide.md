@@ -4,8 +4,8 @@ subtitle: Installation, Architecture, Maintenance and Extension
 header: Nextudy Developer Guide
 institution:
   - Cleveland State University
-  - Software Engineering Course Project
-  - <span class="placeholder">[Course number and section — to be completed by the team]</span>
+  - Course Project
+  - CIS 434 / CIS 534 / EEC 521 — Software Engineering, Fall 2026
 cover:
   - Version 1.0 — December 3, 2026
   - Repository: github.com/xataustundag/Nextudy

@@ -4,10 +4,10 @@ subtitle: Final Project Report
 header: Nextudy — Final Project Report
 institution:
   - Cleveland State University
-  - Software Engineering Course Project
-  - <span class="placeholder">[Course number and section — to be completed by the team]</span>
+  - Course Project
+  - CIS 434 / CIS 534 / EEC 521 — Software Engineering, Fall 2026
 cover:
-  - "Instructor: <span class='placeholder'>[Instructor name — to be completed]</span>"
+  - Instructor: Yongjian Fu
   - "Team members: <span class='placeholder'>[Full team list — to be completed]</span>"
   - "Contributors verified in the Git history: Ata Ustundag, Umut Mert Kutlu"
   - Submitted December 3, 2026
@@ -18,7 +18,7 @@ note: Editable source&#58; Documentation/source/Project_Report.md
 
 Nextudy is a web application that helps university students organize their academic life around collaborative study. A student can publish a study session for a course, other students can find it through search and filters and join it until it is full, and every student keeps a private list of academic tasks, a monthly calendar of exams, assignments, classes and personal events, and in-app reminders for what is coming next.
 
-The system was built as a Software Engineering course project at Cleveland State University following the Waterfall methodology. It is implemented with ASP.NET Core MVC on .NET 10 (C#), Entity Framework Core 10 with the Npgsql provider, PostgreSQL 17 and ASP.NET Core Identity. The user interface is server-rendered with Razor views, plain CSS and a small amount of vanilla JavaScript.
+The system was built as the group project of CIS 434/534 and EEC 521 Software Engineering (Fall 2026, instructor Yongjian Fu) at Cleveland State University, following the Waterfall methodology. It is implemented with ASP.NET Core MVC on .NET 10 (C#), Entity Framework Core 10 with the Npgsql provider, PostgreSQL 17 and ASP.NET Core Identity. The user interface is server-rendered with Razor views, plain CSS and a small amount of vanilla JavaScript.
 
 The delivered system is a complete, locally runnable application. One script sets up the database in Docker, applies the schema migration and loads fictional demo data; another script starts the application. On December 3, 2026 the final build completed with no warnings or errors, all **36 automated tests** passed, and a **42-step browser end-to-end test** of the real user workflows passed in Google Chrome. Data persisted across a full restart of the application and the database.
 
@@ -500,7 +500,7 @@ The Nextudy project produced a working, tested web application that meets its ob
 
 ## References
 
-[1] I. Sommerville, *Software Engineering*, 10th ed. Boston, MA, USA: Pearson, 2016.
+[1] I. Sommerville, *Software Engineering*, 10th ed. Boston, MA, USA: Addison-Wesley (Pearson), 2016. Required course textbook.
 
 [2] W. W. Royce, "Managing the development of large software systems," in *Proc. IEEE WESCON*, 1970, pp. 1–9.
 

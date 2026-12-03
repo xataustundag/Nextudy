@@ -29,13 +29,17 @@ It is a Software Engineering group project at Cleveland State University. This r
 
 Screenshots used in the documents are in [Documentation/images](Documentation/images). The PDFs are generated from the Markdown sources with `cd Documentation/build && npm install && npm run build` (Node.js 18+ and Google Chrome required).
 
+## Course
+
+CIS 434 / CIS 534 / EEC 521 Software Engineering, Fall 2026, Cleveland State University. Instructor: Yongjian Fu. Group project (Waterfall methodology; textbook: I. Sommerville, *Software Engineering*, 10th ed.).
+
 ## Team
 
 | Member | Verified contribution |
 |---|---|
 | Ata Ustundag | Git author: initial ASP.NET Core MVC project, idea notes (`Ideas.md`), UI prototypes (`Nextudy/Prototype Views`) |
 | Umut Mert Kutlu | Git author: two "Update Nextudy files" commits |
-| *[Other team members, roles and course/instructor information — to be completed by the team]* | |
+| *[Other team members and roles — to be completed by the team]* | |
 
 Only contributions visible in the Git history are listed. The current implementation had not yet been committed when this README was written.
 
