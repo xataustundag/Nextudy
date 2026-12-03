@@ -1,0 +1,14 @@
+{
+  "name": "nextudy-docs-build",
+  "private": true,
+  "description": "Builds Documentation/*.pdf from the Markdown sources in Documentation/source. Run: npm install && npm run build",
+  "type": "module",
+  "scripts": { "build": "node build-docs.mjs" },
+  "dependencies": {
+    "marked": "16.4.2",
+    "mermaid": "11.12.2",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38",
+    "playwright-core": "1.56.1"
+  }
+}

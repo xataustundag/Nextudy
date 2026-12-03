@@ -1,0 +1,52 @@
+# Build output
+bin/
+obj/
+publish/
+*.user
+*.suo
+
+# IDEs (Rider / Visual Studio / VS Code settings are per developer)
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+
+# Node.js tooling used only to build the documentation PDFs (Documentation/build)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local secrets / environment files with credentials
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json
+*.pfx
+
+# Logs, runtime state and temporary files
+*.log
+logs/
+.nextudy/
+tmp/
+*.tmp
+*.swp
+
+# Local database dumps / backups
+*.dump
+*.backup
+*.bak
+*.sql.gz
+backups/
+
+# Test artifacts
+TestResults/
+coverage/
+*.trx
+test-artifacts/
+
+# Output of Documentation/build/e2e-screenshots.mjs
+Documentation/build/screenshots/
+Documentation/build/e2e-results.json

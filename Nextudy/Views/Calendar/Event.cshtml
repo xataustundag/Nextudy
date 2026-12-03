@@ -1,0 +1,29 @@
+@model CalendarEvent
+@{
+    ViewData["Title"] = Model.Title;
+    var local = LocalTime.ToLocal(Model.StartTimeUtc);
+}
+<a class="breadcrumb" asp-action="Index" asp-route-year="@local.Year" asp-route-month="@local.Month">← Back to calendar</a>
+<div class="page-header">
+    <div>
+        <span class="badge plain kind-@Display.Kind(Model.EventType)" style="background:var(--ks);color:var(--k)">@Nextudy.Controllers.CalendarController.TypeLabel(Model.EventType)</span>
+        <h1 class="mt-1">@Model.Title</h1>
+        <p>@local.ToString("dddd, MMMM d, yyyy · h:mm tt") · @LocalTime.Relative(Model.StartTimeUtc, nowUtc)</p>
+    </div>
+    <div class="row">
+        <a class="btn btn-secondary" asp-action="EditEvent" asp-route-id="@Model.Id">Edit</a>
+        <form asp-action="DeleteEvent" asp-route-id="@Model.Id" method="post" class="inline-form" data-confirm="Delete this event?">
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+</div>
+<section class="card form-card">
+    <dl class="kv">
+        <dt>Type</dt><dd>@Nextudy.Controllers.CalendarController.TypeLabel(Model.EventType)</dd>
+        <dt>@(Model.EventType == CalendarEventType.Assignment ? "Due" : "Starts")</dt><dd>@local.ToString("f")</dd>
+        @if (Model.EndTimeUtc is { } end) { <dt>Ends</dt><dd>@LocalTime.ToLocal(end).ToString("f")</dd> }
+        <dt>Course</dt><dd>@(Model.Course ?? "—")</dd>
+        <dt>Location</dt><dd>@(Model.Location ?? "—")</dd>
+        <dt>Notes</dt><dd>@(Model.Description ?? "—")</dd>
+    </dl>
+</section>

@@ -1,0 +1,12 @@
+@model StudySessionFormViewModel
+@{ ViewData["Title"] = "Edit Study Session"; }
+<a class="breadcrumb" asp-action="Details" asp-route-id="@Model.Id">← Back to session</a>
+<div class="page-header"><div><p class="eyebrow">Organizer</p><h1>Edit study session</h1></div></div>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card form-card" novalidate data-testid="session-form">
+    <partial name="_Form" model="Model" />
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+    </div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

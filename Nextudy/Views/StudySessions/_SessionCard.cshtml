@@ -1,0 +1,50 @@
+@model SessionCardViewModel
+@{
+    var s = Model.Session;
+    var (label, css) = Display.Status(Model.Status);
+}
+<article class="session-card @(Model.IsOrganizer || Model.IsJoined ? "is-mine" : "")" data-testid="session-card" data-session-id="@s.Id">
+    <div class="top">
+        <span class="pill">@(s.CourseCode ?? s.Subject)</span>
+        <span class="badge @css">@label</span>
+    </div>
+    <div>
+        <h3><a asp-controller="StudySessions" asp-action="Details" asp-route-id="@s.Id">@s.Title</a></h3>
+        <div class="muted small">@s.Subject</div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(s.Description))
+    {
+        <p class="desc">@s.Description</p>
+    }
+    <div class="meta">
+        <span>@Icons.Get("calendar") @LocalTime.Friendly(s.StartTimeUtc, nowUtc)</span>
+        <span>@Icons.Get("clock") @Display.Duration(s.StartTimeUtc, s.EndTimeUtc)</span>
+        <span>@Icons.Get("pin") @s.Location</span>
+    </div>
+    <div class="capacity">
+        <div class="bar"><i class="@(Model.ParticipantCount >= s.MaxParticipants ? "full" : "")" style="width:@(Model.FillPercent)%"></i></div>
+        <div class="text"><span data-testid="participant-count">@Model.ParticipantCount / @s.MaxParticipants students</span><span>@(Model.SpotsLeft == 0 ? "No spots left" : $"{Model.SpotsLeft} spot{(Model.SpotsLeft == 1 ? "" : "s")} open")</span></div>
+    </div>
+    <div class="foot">
+        <span class="by">@(Model.IsOrganizer ? "You are organizing" : $"By {Model.OrganizerName}")</span>
+        @if (Model.IsJoined && !Model.IsOrganizer)
+        {
+            <span class="badge green plain">✓ Joined</span>
+        }
+        @if (Model.CanWithdraw)
+        {
+            <form asp-controller="StudySessions" asp-action="Leave" asp-route-id="@s.Id" method="post" class="inline-form"
+                  data-confirm="Withdraw from &quot;@s.Title&quot;? Your spot will be given up.">
+                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                <button type="submit" class="btn btn-sm btn-danger" data-testid="withdraw-button">Withdraw</button>
+            </form>
+        }
+        @if (Model.CanJoin)
+        {
+            <form asp-controller="StudySessions" asp-action="Join" asp-route-id="@s.Id" method="post" class="inline-form" data-once>
+                <button type="submit" class="btn btn-sm btn-primary">Join</button>
+            </form>
+        }
+        <a class="btn btn-sm btn-secondary" asp-controller="StudySessions" asp-action="Details" asp-route-id="@s.Id">Details</a>
+    </div>
+</article>

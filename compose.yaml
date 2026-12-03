@@ -1,0 +1,34 @@
+# Local PostgreSQL for the Nextudy demo. Values come from .env (see .env.example).
+# Only this project's container and named volume are created; nothing else on the machine is touched.
+name: nextudy
+
+services:
+  db:
+    image: postgres:17.12-alpine
+    container_name: nextudy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${NEXTUDY_DB_NAME:-nextudy_local}
+      POSTGRES_USER: ${NEXTUDY_DB_USER:-nextudy_demo}
+      POSTGRES_PASSWORD: ${NEXTUDY_DB_PASSWORD:?Set NEXTUDY_DB_PASSWORD in .env (run ./setup-local.sh)}
+      NEXTUDY_TEST_DB_NAME: ${NEXTUDY_TEST_DB_NAME:-nextudy_test}
+    ports:
+      # Bound to the loopback interface only: the database is not reachable from the network.
+      - "127.0.0.1:${NEXTUDY_DB_PORT:-5433}:5432"
+    volumes:
+      - nextudy_pgdata:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    labels:
+      app: nextudy
+
+volumes:
+  nextudy_pgdata:
+    name: nextudy_pgdata
+    labels:
+      app: nextudy

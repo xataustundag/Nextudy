@@ -1,0 +1,55 @@
+@model CalendarEventFormViewModel
+@{
+    var editing = Model.Id.HasValue;
+    ViewData["Title"] = editing ? "Edit Event" : "Add Event";
+}
+<a class="breadcrumb" asp-action="Index">← Back to calendar</a>
+<div class="page-header"><div><p class="eyebrow">Calendar</p><h1>@(editing ? "Edit event" : "Add an academic event")</h1><p>Exams, assignment deadlines, classes or personal events. Only you can see them.</p></div></div>
+<form asp-action="@(editing ? "EditEvent" : "CreateEvent")" asp-route-id="@Model.Id" method="post" class="card form-card" novalidate data-testid="event-form">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <div class="form-grid">
+        <div class="field full">
+            <label asp-for="Title"></label>
+            <input asp-for="Title" placeholder="e.g. Database Systems Midterm" />
+            <span asp-validation-for="Title"></span>
+        </div>
+        <div class="field">
+            <label asp-for="EventType"></label>
+            <select asp-for="EventType">
+                @foreach (var t in Enum.GetValues<CalendarEventType>())
+                {
+                    <option value="@t" selected="@(t == Model.EventType)">@Nextudy.Controllers.CalendarController.TypeLabel(t)</option>
+                }
+            </select>
+            <span asp-validation-for="EventType"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Course"></label>
+            <input asp-for="Course" list="course-list" />
+            <datalist id="course-list">@foreach (var s in Nextudy.Controllers.StudySessionsController.SuggestedSubjects) { <option value="@s"></option> }</datalist>
+        </div>
+        <div class="field">
+            <label asp-for="StartTime"></label>
+            <input asp-for="StartTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" data-start-input />
+            <span asp-validation-for="StartTime"></span>
+        </div>
+        <div class="field">
+            <label asp-for="EndTime"></label>
+            <input asp-for="EndTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" data-end-input data-optional />
+            <span asp-validation-for="EndTime"></span>
+        </div>
+        <div class="field full">
+            <label asp-for="Location"></label>
+            <input asp-for="Location" placeholder="e.g. Fenn Hall 302" />
+        </div>
+        <div class="field full">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description"></textarea>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">@(editing ? "Save changes" : "Add to calendar")</button>
+        <a class="btn btn-secondary" asp-action="@(editing ? "Event" : "Index")" asp-route-id="@Model.Id">Cancel</a>
+    </div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

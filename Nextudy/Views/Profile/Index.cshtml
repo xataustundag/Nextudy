@@ -1,0 +1,43 @@
+@model ProfileViewModel
+@{ ViewData["Title"] = "Profile"; }
+<div class="page-header"><div><p class="eyebrow">Account</p><h1>Your profile</h1></div></div>
+<div class="layout-main-side">
+    <div class="stack">
+        <form asp-action="Index" method="post" class="card" novalidate>
+            <h2>Profile details</h2>
+            <div asp-validation-summary="ModelOnly" class="alert alert-error mt-2"></div>
+            <div class="field mt-2">
+                <label>Email</label>
+                <input value="@Model.Email" disabled />
+            </div>
+            <div class="field">
+                <label asp-for="FullName"></label>
+                <input asp-for="FullName" />
+                <span asp-validation-for="FullName"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Major"></label>
+                <input asp-for="Major" />
+                <span asp-validation-for="Major"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save profile</button>
+        </form>
+        <form asp-action="ChangePassword" method="post" class="card" novalidate>
+            <h2>Change password</h2>
+            <div class="field mt-2"><label for="Password_CurrentPassword">Current password</label><input id="Password_CurrentPassword" name="Password.CurrentPassword" type="password" autocomplete="current-password" required /></div>
+            <div class="field"><label for="Password_NewPassword">New password</label><input id="Password_NewPassword" name="Password.NewPassword" type="password" autocomplete="new-password" minlength="8" required /></div>
+            <div class="field"><label for="Password_ConfirmPassword">Confirm new password</label><input id="Password_ConfirmPassword" name="Password.ConfirmPassword" type="password" autocomplete="new-password" required /></div>
+            <button type="submit" class="btn btn-secondary">Change password</button>
+        </form>
+    </div>
+    <aside class="card">
+        <div class="row"><span class="avatar lg">@string.Concat(Model.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])))</span><div><h2>@Model.FullName</h2><div class="muted small">@(Model.Major ?? "Student")</div></div></div>
+        <dl class="kv mt-2">
+            <dt>Member since</dt><dd>@LocalTime.ToLocal(Model.MemberSinceUtc).ToString("MMMM d, yyyy")</dd>
+            <dt>Organized</dt><dd>@Model.SessionsOrganized session(s)</dd>
+            <dt>Joined</dt><dd>@Model.SessionsJoined session(s)</dd>
+            <dt>Tasks done</dt><dd>@Model.TasksCompleted</dd>
+        </dl>
+    </aside>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

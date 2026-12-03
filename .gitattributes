@@ -1,0 +1,10 @@
+# Keep shell scripts runnable on macOS/Linux even when the repo passes through Windows.
+*.sh        text eol=lf
+*.ps1       text eol=crlf
+*.cs        text
+*.cshtml    text
+*.json      text
+*.md        text
+*.png       binary
+*.woff2     binary
+*.zip       binary

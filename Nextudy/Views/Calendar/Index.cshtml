@@ -1,0 +1,75 @@
+@model CalendarMonthViewModel
+@{
+    ViewData["Title"] = "Calendar";
+    var today = LocalTime.TodayLocal(nowUtc);
+    string[] dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Calendar</p>
+        <h1>Academic calendar</h1>
+        <p>Your study sessions, exams, assignments, task deadlines and personal events.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="CreateEvent">@Icons.Get("plus") Add Event</a>
+</div>
+
+<div class="cal-toolbar">
+    <h2 data-testid="calendar-month">@Model.MonthName</h2>
+    <a class="btn btn-secondary btn-sm" asp-action="Index" asp-route-year="@Model.Previous.Year" asp-route-month="@Model.Previous.Month" aria-label="Previous month" data-testid="prev-month">← Previous</a>
+    <a class="btn btn-secondary btn-sm" asp-action="Index" asp-route-year="@today.Year" asp-route-month="@today.Month">Today</a>
+    <a class="btn btn-secondary btn-sm" asp-action="Index" asp-route-year="@Model.Next.Year" asp-route-month="@Model.Next.Month" aria-label="Next month" data-testid="next-month">Next →</a>
+</div>
+<div class="cal-legend" aria-label="Legend">
+    <span class="kind-session"><i class="kind-dot"></i>Study session</span>
+    <span class="kind-exam"><i class="kind-dot"></i>Exam</span>
+    <span class="kind-assignment"><i class="kind-dot"></i>Assignment</span>
+    <span class="kind-task"><i class="kind-dot"></i>Task deadline</span>
+    <span class="kind-class"><i class="kind-dot"></i>Class</span>
+    <span class="kind-personal"><i class="kind-dot"></i>Personal</span>
+    <span class="kind-other"><i class="kind-dot"></i>Other</span>
+</div>
+
+<div class="calendar" role="grid" aria-label="@Model.MonthName">
+    @foreach (var d in dows) { <div class="dow" role="columnheader">@d</div> }
+    @foreach (var day in Model.Days)
+    {
+        <div class="day @(day.InMonth ? "" : "out") @(day.IsToday ? "today" : "")" role="gridcell" aria-label="@day.Date.ToString("D")@(day.IsToday ? " (today)" : "")">
+            <div class="num"><span>@day.Date.Day</span><a asp-action="CreateEvent" asp-route-date="@day.Date.ToString("yyyy-MM-dd")" title="Add event on @day.Date.ToString("MMM d")" aria-label="Add event on @day.Date.ToString("MMMM d")">+</a></div>
+            @foreach (var item in day.Items.Take(4))
+            {
+                <a class="cal-item kind-@item.Kind @(item.IsDone ? "done" : "")" href="@item.Url" title="@item.KindLabel: @item.Title — @LocalTime.ToLocal(item.StartUtc).ToString("h:mm tt")" data-testid="cal-item">
+                    <time>@LocalTime.ToLocal(item.StartUtc).ToString("h:mm")</time>@item.Title
+                </a>
+            }
+            @if (day.Items.Count > 4)
+            {
+                <span class="tiny muted">+@(day.Items.Count - 4) more</span>
+            }
+        </div>
+    }
+</div>
+
+<section class="card mt-3 agenda">
+    <div class="card-header"><h2>@Model.MonthName — agenda</h2><span class="muted small">@Model.MonthItems.Count item@(Model.MonthItems.Count == 1 ? "" : "s")</span></div>
+    @if (Model.MonthItems.Count == 0)
+    {
+        <div class="empty compact"><p>Nothing scheduled this month.</p><a class="btn btn-sm btn-primary" asp-action="CreateEvent">Add an event</a></div>
+    }
+    else
+    {
+        <ul class="list">
+            @foreach (var item in Model.MonthItems)
+            {
+                var local = LocalTime.ToLocal(item.StartUtc);
+                <li class="list-item kind-@item.Kind">
+                    <div class="date-chip"><small>@local.ToString("MMM")</small><b>@local.Day</b></div>
+                    <div class="main">
+                        <a class="title @(item.IsDone ? "done" : "")" href="@item.Url">@item.Title</a>
+                        <span class="sub">@local.ToString("ddd h:mm tt") · @item.KindLabel@(item.Detail is null ? "" : $" · {item.Detail}")</span>
+                    </div>
+                    <i class="kind-dot"></i>
+                </li>
+            }
+        </ul>
+    }
+</section>

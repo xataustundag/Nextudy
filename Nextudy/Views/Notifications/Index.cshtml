@@ -1,0 +1,57 @@
+@model List<Notification>
+@{
+    ViewData["Title"] = "Notifications";
+    var filter = (string)ViewBag.Filter;
+    var unread = (int)ViewBag.UnreadCount;
+}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Reminders</p>
+        <h1>Notifications</h1>
+        <p>@unread unread · generated from your sessions, exams, assignments and tasks.</p>
+    </div>
+    @if (unread > 0)
+    {
+        <form asp-action="MarkAllRead" method="post" class="inline-form">
+            <button type="submit" class="btn btn-secondary">@Icons.Get("check") Mark all as read</button>
+        </form>
+    }
+</div>
+
+<div class="alert alert-info">@Icons.Get("bell") <span><b>In-app reminders only.</b> Nextudy shows these notifications inside the app. No e-mail, SMS or push messages are sent in this local version.</span></div>
+
+<nav class="tabs" aria-label="Filter notifications">
+    <a class="@(filter == "all" ? "active" : "")" asp-action="Index">All</a>
+    <a class="@(filter == "unread" ? "active" : "")" asp-action="Index" asp-route-filter="unread">Unread<span class="n">@unread</span></a>
+</nav>
+
+<section class="card flush">
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <h3>You're all caught up</h3>
+            <p>Reminders appear here 24 hours before sessions and task deadlines, and 3 days before exams and assignments.</p>
+        </div>
+    }
+    @foreach (var n in Model)
+    {
+        <article class="notification kind-@Display.NotificationKind(n.Type) @(n.IsRead ? "" : "unread")" data-testid="notification">
+            <span class="icon">@Icons.Get(Display.NotificationIcon(n.Type))</span>
+            <div>
+                <h3>@n.Title @if (!n.IsRead) { <span class="badge blue plain">New</span> }</h3>
+                <p>@n.Message</p>
+                <div class="when">@LocalTime.Relative(n.CreatedAtUtc, nowUtc) · In-app</div>
+            </div>
+            <div class="actions">
+                @if (n.Link is not null)
+                {
+                    <form asp-action="Open" asp-route-id="@n.Id" method="post" class="inline-form"><button type="submit" class="btn btn-sm btn-secondary">View</button></form>
+                }
+                @if (!n.IsRead)
+                {
+                    <form asp-action="MarkRead" asp-route-id="@n.Id" method="post" class="inline-form"><button type="submit" class="btn btn-sm btn-secondary" title="Mark as read">@Icons.Get("check")<span class="sr-only">Mark as read</span></button></form>
+                }
+            </div>
+        </article>
+    }
+</section>

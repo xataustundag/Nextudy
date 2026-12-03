@@ -1,0 +1,41 @@
+Nextudy automated test results — dotnet test Nextudy.sln — 2026-12-03 (macOS, .NET SDK 10.0.302, PostgreSQL 17.12 in Docker)
+Summary: Passed! - Failed: 0, Passed: 36, Skipped: 0, Total: 36, Duration: 5 s
+Note: the 'Failed executing DbCommand' log line is the expected database rejection exercised by Duplicate_participation_is_blocked_by_database_constraint.
+
+Passed Nextudy.Tests.UnitTests.Session_display_status_is_derived_from_time_capacity_and_state(startOffset: -5, count: 4, stored: Cancelled, expected: Cancelled)
+Passed Nextudy.Tests.UnitTests.Session_display_status_is_derived_from_time_capacity_and_state(startOffset: -5, count: 1, stored: Scheduled, expected: Completed)
+Passed Nextudy.Tests.UnitTests.Session_display_status_is_derived_from_time_capacity_and_state(startOffset: -1, count: 1, stored: Scheduled, expected: InProgress)
+Passed Nextudy.Tests.UnitTests.Session_display_status_is_derived_from_time_capacity_and_state(startOffset: 5, count: 1, stored: Cancelled, expected: Cancelled)
+Passed Nextudy.Tests.UnitTests.Session_display_status_is_derived_from_time_capacity_and_state(startOffset: 5, count: 4, stored: Scheduled, expected: Full)
+Passed Nextudy.Tests.UnitTests.Session_display_status_is_derived_from_time_capacity_and_state(startOffset: 5, count: 1, stored: Scheduled, expected: Open)
+Passed Nextudy.Tests.UnitTests.Local_time_round_trips_through_utc
+Passed Nextudy.Tests.UnitTests.Register_form_requires_matching_passwords
+Passed Nextudy.Tests.UnitTests.Task_status_depends_on_completion_and_deadline(completed: True, dueOffsetHours: -3, expected: Completed)
+Passed Nextudy.Tests.UnitTests.Task_status_depends_on_completion_and_deadline(completed: False, dueOffsetHours: -3, expected: Overdue)
+Passed Nextudy.Tests.UnitTests.Task_status_depends_on_completion_and_deadline(completed: True, dueOffsetHours: 3, expected: Completed)
+Passed Nextudy.Tests.UnitTests.Task_status_depends_on_completion_and_deadline(completed: False, dueOffsetHours: 3, expected: Pending)
+Passed Nextudy.Tests.UnitTests.Joining_closes_when_the_session_starts
+Passed Nextudy.Tests.UnitTests.Session_form_rejects_end_before_start_and_bad_capacity
+Passed Nextudy.Tests.UnitTests.Session_form_requires_fields
+Passed Nextudy.Tests.IntegrationTests.Concurrent_joins_never_exceed_capacity
+Passed Nextudy.Tests.IntegrationTests.Participant_can_withdraw_over_http_and_spot_is_freed
+Passed Nextudy.Tests.IntegrationTests.Joining_notifies_organizer_and_reminder_sync_does_not_duplicate
+Passed Nextudy.Tests.IntegrationTests.Demo_reset_is_refused_outside_LocalDemo
+Passed Nextudy.Tests.IntegrationTests.Cannot_join_twice
+Passed Nextudy.Tests.IntegrationTests.Concurrent_duplicate_joins_by_same_user_insert_once
+Passed Nextudy.Tests.IntegrationTests.Demo_seeder_is_idempotent_and_hashes_passwords
+Passed Nextudy.Tests.IntegrationTests.Wrong_password_is_rejected
+Passed Nextudy.Tests.IntegrationTests.Demo_features_are_disabled_outside_LocalDemo
+Passed Nextudy.Tests.IntegrationTests.Task_lifecycle_over_http
+Passed Nextudy.Tests.IntegrationTests.Leave_rules
+Passed Nextudy.Tests.IntegrationTests.Pages_do_not_reference_external_resources
+Passed Nextudy.Tests.IntegrationTests.Students_cannot_see_or_change_other_students_tasks_and_events
+Passed Nextudy.Tests.IntegrationTests.Organizer_is_first_participant_and_join_updates_count
+Failed executing DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?', @p2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+Passed Nextudy.Tests.IntegrationTests.Students_cannot_edit_or_cancel_other_organizers_sessions
+Passed Nextudy.Tests.IntegrationTests.Register_then_dashboard_works_for_new_user_without_records
+Passed Nextudy.Tests.IntegrationTests.Cannot_join_full_cancelled_started_or_missing_sessions
+Passed Nextudy.Tests.IntegrationTests.Duplicate_participation_is_blocked_by_database_constraint
+Passed Nextudy.Tests.IntegrationTests.Protected_pages_redirect_to_login_when_signed_out
+Passed Nextudy.Tests.IntegrationTests.Posts_without_antiforgery_token_are_rejected
+Passed Nextudy.Tests.IntegrationTests.Session_create_validates_and_capacity_cannot_drop_below_participants

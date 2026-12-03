@@ -1,0 +1,29 @@
+@model TaskItemViewModel
+@{
+    var t = Model.Task;
+    var (label, css) = Display.Status(Model.Status);
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<div class="task-row status-@Model.Status.ToString().ToLowerInvariant()" data-testid="task-row" data-task-id="@t.Id">
+    <form asp-controller="Tasks" asp-action="SetStatus" asp-route-id="@t.Id" method="post" class="inline-form">
+        <input type="hidden" name="completed" value="@(t.IsCompleted ? "false" : "true")" />
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" class="check-btn @(t.IsCompleted ? "on" : "")" title="@(t.IsCompleted ? "Mark as pending" : "Mark as completed")" aria-label="@(t.IsCompleted ? "Mark as pending" : "Mark as completed"): @t.Title">@Icons.Get("check")</button>
+    </form>
+    <div class="main">
+        <a asp-controller="Tasks" asp-action="Edit" asp-route-id="@t.Id" class="title @(t.IsCompleted ? "done" : "")">@t.Title</a>
+        <div class="row mt-1">
+            <span class="badge @css" data-testid="task-status">@label</span>
+            @if (t.Priority == TaskPriority.High) { <span class="badge priority-high plain">High priority</span> }
+            @if (t.Course is not null) { <span class="muted small">@t.Course</span> }
+            <span class="muted small">· Due @LocalTime.Friendly(t.DueDateUtc, nowUtc)</span>
+            @if (Model.Status == AcademicTaskStatus.Overdue) { <span class="small" style="color:var(--red);font-weight:700">(@LocalTime.Relative(t.DueDateUtc, nowUtc))</span> }
+        </div>
+    </div>
+    <div class="actions">
+        <a class="btn btn-sm btn-secondary" asp-controller="Tasks" asp-action="Edit" asp-route-id="@t.Id">Edit</a>
+        <form asp-controller="Tasks" asp-action="Delete" asp-route-id="@t.Id" method="post" class="inline-form" data-confirm="Delete this task?">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+        </form>
+    </div>
+</div>

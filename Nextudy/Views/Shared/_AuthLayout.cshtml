@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1558dd" />
+    <title>@ViewData["Title"] · Nextudy</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-shell">
+        <aside class="auth-brand" aria-label="About Nextudy">
+            <a class="auth-logo" asp-controller="Home" asp-action="Index" aria-label="Nextudy home">
+                <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 25V7l18 18V7" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span>Nextudy</span>
+            </a>
+            <div class="copy">
+                <div class="kicker">Your campus, your people</div>
+                <h1>Good studying happens together.</h1>
+                <p>Find students in your courses, plan a time on campus, and make every study session count.</p>
+            </div>
+            <div class="bottom">
+                <span class="logo-mark" aria-hidden="true">@Icons.Get("check")</span>
+                Find a session. Show up. Study together.
+            </div>
+        </aside>
+        <main class="auth-main" id="main">
+            <div class="auth-form">
+                <a class="back-home" asp-controller="Home" asp-action="Index">← Back to Home</a>
+                <partial name="_Alerts" />
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+</div>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

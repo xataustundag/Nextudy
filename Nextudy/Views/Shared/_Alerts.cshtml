@@ -1,0 +1,8 @@
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@Icons.Get("check") <span>@success</span><button type="button" class="close" aria-label="Dismiss">×</button></div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-error" role="alert">@Icons.Get("alert") <span>@error</span><button type="button" class="close" aria-label="Dismiss">×</button></div>
+}

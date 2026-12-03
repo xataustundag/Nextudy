@@ -1,0 +1,24 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+<div class="error-page">
+    <div class="code">@Model.StatusCode</div>
+    <h1>@Model.Title</h1>
+    <p>@Model.Message</p>
+    <div class="row mt-3" style="justify-content:center">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index">Go to dashboard</a>
+        }
+        else
+        {
+            <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Go to home page</a>
+        }
+        <a class="btn btn-secondary" asp-controller="StudySessions" asp-action="Index">Browse study sessions</a>
+    </div>
+    @if (Model.ShowRequestId)
+    {
+        <p class="tiny muted mt-3">Request ID: <code>@Model.RequestId</code></p>
+    }
+</div>

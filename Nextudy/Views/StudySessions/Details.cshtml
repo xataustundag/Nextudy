@@ -1,0 +1,85 @@
+@model SessionDetailsViewModel
+@{
+    var c = Model.Card;
+    var s = c.Session;
+    var (label, css) = Display.Status(c.Status);
+    ViewData["Title"] = s.Title;
+}
+<a class="breadcrumb" asp-action="Index">← All study sessions</a>
+<div class="page-header">
+    <div>
+        <div class="row mb-0"><span class="pill">@(s.CourseCode ?? s.Subject)</span><span class="badge @css" data-testid="session-status">@label</span></div>
+        <h1 class="mt-1">@s.Title</h1>
+        <p>@s.Subject · organized by @(c.IsOrganizer ? "you" : c.OrganizerName)</p>
+    </div>
+    <div class="row">
+        @if (c.CanJoin)
+        {
+            <form asp-action="Join" asp-route-id="@s.Id" method="post" class="inline-form" data-once>
+                <button type="submit" class="btn btn-primary" data-testid="join-button">@Icons.Get("plus") Join Session</button>
+            </form>
+        }
+        @if (Model.CanLeave)
+        {
+            <form asp-action="Leave" asp-route-id="@s.Id" method="post" class="inline-form" data-confirm="Withdraw from this study session? Your spot will be given up.">
+                <button type="submit" class="btn btn-danger" data-testid="leave-button">Withdraw from Session</button>
+            </form>
+        }
+        @if (Model.CanEdit)
+        {
+            <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@s.Id">Edit</a>
+        }
+        @if (Model.CanCancel)
+        {
+            <form asp-action="Cancel" asp-route-id="@s.Id" method="post" class="inline-form" data-confirm="Cancel this session? Participants will be notified.">
+                <button type="submit" class="btn btn-danger">Cancel Session</button>
+            </form>
+        }
+        @if (c.IsOrganizer)
+        {
+            <a class="btn btn-danger" asp-action="Delete" asp-route-id="@s.Id">Delete</a>
+        }
+    </div>
+</div>
+
+@if (c.IsJoined && !c.IsOrganizer && c.Status is SessionDisplayStatus.Open or SessionDisplayStatus.Full)
+{
+    <div class="alert alert-info">@Icons.Get("check") <span>You're registered for this session. It is on your dashboard and calendar. Changed your plans? Use <b>Withdraw from Session</b> to free your spot.</span></div>
+}
+@if (Model.JoinBlockedReason is not null)
+{
+    <div class="alert alert-warning" data-testid="join-blocked">@Icons.Get("alert") <span>@Model.JoinBlockedReason</span></div>
+}
+
+<div class="layout-main-side">
+    <div class="stack">
+        <section class="card">
+            <h2 class="mb-0">About this session</h2>
+            <p class="mt-1">@(string.IsNullOrWhiteSpace(s.Description) ? "The organizer did not add a description." : s.Description)</p>
+            <dl class="kv mt-2">
+                <dt>Date</dt><dd>@LocalTime.ToLocal(s.StartTimeUtc).ToString("dddd, MMMM d, yyyy")</dd>
+                <dt>Time</dt><dd>@Display.TimeRange(s.StartTimeUtc, s.EndTimeUtc) <span class="muted">(@Display.Duration(s.StartTimeUtc, s.EndTimeUtc))</span></dd>
+                <dt>Location</dt><dd>@s.Location</dd>
+                <dt>Subject</dt><dd>@s.Subject @(s.CourseCode is null ? "" : $"· {s.CourseCode}")</dd>
+                <dt>Starts</dt><dd>@LocalTime.Relative(s.StartTimeUtc, nowUtc)</dd>
+            </dl>
+        </section>
+    </div>
+    <aside class="card">
+        <div class="card-header"><h2>Participants</h2><span class="muted small" data-testid="participant-count">@c.ParticipantCount / @s.MaxParticipants</span></div>
+        <div class="capacity">
+            <div class="bar"><i class="@(c.SpotsLeft == 0 ? "full" : "")" style="width:@(c.FillPercent)%"></i></div>
+            <div class="text"><span>@c.ParticipantCount joined</span><span data-testid="spots-left">@(c.SpotsLeft == 0 ? "Full" : $"{c.SpotsLeft} open")</span></div>
+        </div>
+        <ul class="list mt-1">
+            @foreach (var p in Model.Participants)
+            {
+                <li class="list-item">
+                    <span class="avatar">@p.Initials</span>
+                    <div class="main"><span class="title">@p.FullName</span><span class="sub">@(p.Major ?? "Student")</span></div>
+                    @if (p.IsOrganizer) { <span class="badge blue plain">Organizer</span> }
+                </li>
+            }
+        </ul>
+    </aside>
+</div>

@@ -1,0 +1,13 @@
+@model SessionCardViewModel
+@{ ViewData["Title"] = "Delete Study Session"; }
+<a class="breadcrumb" asp-action="Details" asp-route-id="@Model.Session.Id">← Back to session</a>
+<div class="card form-card">
+    <h1>Delete "@Model.Session.Title"?</h1>
+    <p class="muted">This permanently removes the session and its @Model.ParticipantCount participant record(s). To keep the history and notify participants, <b>cancel</b> the session instead.</p>
+    <div class="form-actions">
+        <form asp-action="Delete" asp-route-id="@Model.Session.Id" method="post" class="inline-form">
+            <button type="submit" class="btn btn-danger-solid">Delete permanently</button>
+        </form>
+        <a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.Session.Id">Keep session</a>
+    </div>
+</div>

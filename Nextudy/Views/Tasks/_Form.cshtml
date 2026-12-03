@@ -1,0 +1,29 @@
+@model TaskFormViewModel
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<div class="form-grid">
+    <div class="field full">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" placeholder="e.g. Complete Database Systems homework" />
+        <span asp-validation-for="Title"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Course"></label>
+        <input asp-for="Course" list="course-list" placeholder="e.g. Software Engineering" />
+        <datalist id="course-list">@foreach (var s in Nextudy.Controllers.StudySessionsController.SuggestedSubjects) { <option value="@s"></option> }</datalist>
+        <span asp-validation-for="Course"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Priority"></label>
+        <select asp-for="Priority" asp-items="Html.GetEnumSelectList<TaskPriority>()"></select>
+    </div>
+    <div class="field">
+        <label asp-for="DueDate"></label>
+        <input asp-for="DueDate" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" />
+        <span asp-validation-for="DueDate"></span>
+    </div>
+    <div class="field full">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" placeholder="Details, chapters, links…"></textarea>
+        <span asp-validation-for="Description"></span>
+    </div>
+</div>

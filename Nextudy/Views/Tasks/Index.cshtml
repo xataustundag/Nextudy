@@ -1,0 +1,45 @@
+@model TaskIndexViewModel
+@{
+    ViewData["Title"] = "Tasks";
+    string Tab(string f) => Model.Filter == f ? "active" : "";
+}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Academic tasks</p>
+        <h1>My tasks</h1>
+        <p>Private to you. Overdue status is calculated from each deadline.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">@Icons.Get("plus") Add Task</a>
+</div>
+
+<div class="grid grid-4 mb-0">
+    <a class="stat blue" asp-action="Index" asp-route-filter="pending"><div class="value" data-testid="pending-count">@Model.PendingCount</div><div class="label">Pending</div></a>
+    <a class="stat red" asp-action="Index" asp-route-filter="overdue"><div class="value" data-testid="overdue-count">@Model.OverdueCount</div><div class="label">Overdue</div></a>
+    <a class="stat green" asp-action="Index" asp-route-filter="completed"><div class="value" data-testid="completed-count">@Model.CompletedCount</div><div class="label">Completed</div></a>
+    <a class="stat" asp-action="Index"><div class="value">@Model.TotalCount</div><div class="label">All tasks</div></a>
+</div>
+
+<nav class="tabs mt-3" aria-label="Filter tasks">
+    <a class="@Tab("all")" asp-action="Index">All<span class="n">@Model.TotalCount</span></a>
+    <a class="@Tab("pending")" asp-action="Index" asp-route-filter="pending">Pending<span class="n">@Model.PendingCount</span></a>
+    <a class="@Tab("overdue")" asp-action="Index" asp-route-filter="overdue">Overdue<span class="n">@Model.OverdueCount</span></a>
+    <a class="@Tab("completed")" asp-action="Index" asp-route-filter="completed">Completed<span class="n">@Model.CompletedCount</span></a>
+</nav>
+
+<section class="card flush">
+    @if (Model.Tasks.Count == 0)
+    {
+        <div class="empty">
+            <h3>@(Model.Filter == "all" ? "No tasks yet" : $"No {Model.Filter} tasks")</h3>
+            <p>Add homework, readings and project work with a deadline to keep track of them.</p>
+            <a class="btn btn-primary" asp-action="Create">Add a task</a>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.Tasks)
+        {
+            <partial name="_TaskRow" model="item" />
+        }
+    }
+</section>

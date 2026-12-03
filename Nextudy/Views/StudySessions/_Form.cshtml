@@ -1,0 +1,54 @@
+@model StudySessionFormViewModel
+@{
+    var subjects = (IEnumerable<string>)ViewBag.Subjects;
+    var locations = (IEnumerable<string>)ViewBag.Locations;
+}
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<div class="form-grid">
+    <div class="field full">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" placeholder="e.g. Software Engineering final review" />
+        <span asp-validation-for="Title"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Subject"></label>
+        <input asp-for="Subject" list="subject-list" placeholder="Choose or type a subject" />
+        <datalist id="subject-list">@foreach (var s in subjects) { <option value="@s"></option> }</datalist>
+        <span asp-validation-for="Subject"></span>
+    </div>
+    <div class="field">
+        <label asp-for="CourseCode"></label>
+        <input asp-for="CourseCode" placeholder="e.g. CIS 493" />
+        <span asp-validation-for="CourseCode"></span>
+    </div>
+    <div class="field full">
+        <label asp-for="Location"></label>
+        <input asp-for="Location" list="location-list" placeholder="Choose or type a location" />
+        <datalist id="location-list">@foreach (var l in locations) { <option value="@l"></option> }</datalist>
+        <span asp-validation-for="Location"></span>
+    </div>
+    <div class="field">
+        <label asp-for="StartTime"></label>
+        <input asp-for="StartTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" data-start-input />
+        <span asp-validation-for="StartTime"></span>
+    </div>
+    <div class="field">
+        <label asp-for="EndTime"></label>
+        <input asp-for="EndTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" data-end-input />
+        <span asp-validation-for="EndTime"></span>
+    </div>
+    <div class="field">
+        <label asp-for="MaxParticipants"></label>
+        <input asp-for="MaxParticipants" type="number" min="@(Math.Max(2, Model.CurrentParticipants))" max="50" />
+        @if (Model.CurrentParticipants > 0)
+        {
+            <p class="help">@Model.CurrentParticipants student(s) already joined.</p>
+        }
+        <span asp-validation-for="MaxParticipants"></span>
+    </div>
+    <div class="field full">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" placeholder="Topics, chapters, what to bring…"></textarea>
+        <span asp-validation-for="Description"></span>
+    </div>
+</div>

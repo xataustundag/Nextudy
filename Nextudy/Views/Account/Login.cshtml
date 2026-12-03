@@ -1,0 +1,63 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Log in";
+    Layout = "_AuthLayout";
+}
+<header class="intro">
+    <h2>Welcome back</h2>
+    <p>Log in to find your next study session.</p>
+</header>
+<div class="mode-switch" aria-label="Account options">
+    <a class="active" asp-action="Login" aria-current="page">Log in</a>
+    <a asp-action="Register">Sign up</a>
+</div>
+
+<form asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl" method="post" novalidate data-testid="login-form">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div class="field">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email" autocomplete="username" placeholder="you@university.edu" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Password"></label>
+        <div class="input-wrap">
+            <input asp-for="Password" autocomplete="current-password" placeholder="Enter your password" />
+            <button class="reveal" type="button" data-for="Password" aria-label="Show password">Show</button>
+        </div>
+        <span asp-validation-for="Password"></span>
+    </div>
+    <label class="check"><input asp-for="RememberMe" /> Keep me signed in</label>
+    <button class="btn btn-primary btn-block mt-3" type="submit">Log in @Icons.Get("arrow")</button>
+</form>
+<p class="auth-secondary">New to Nextudy? <a asp-action="Register"><b>Create an account</b></a></p>
+
+@if (ViewData["DemoMode"] is true)
+{
+    <section class="demo-box" aria-labelledby="demo-heading" data-testid="demo-accounts">
+        <h3 id="demo-heading">@Icons.Get("star") Demo Accounts</h3>
+        <p>Local demo environment only. These fictional students share the password <code>Demo123!</code></p>
+        <form asp-action="DemoLogin" method="post" class="mb-0">
+            <input type="hidden" name="email" value="alex@nextudy.demo" />
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+            <button type="submit" class="btn btn-secondary btn-block">Sign In as Demo Student (Alex Morgan)</button>
+        </form>
+        <div class="demo-accounts mt-2">
+            @foreach (var a in DemoOptions.Accounts)
+            {
+                <div class="demo-account">
+                    <span class="avatar">@string.Concat(a.FullName.Split(' ').Select(p => p[0]))</span>
+                    <div class="who"><b>@a.FullName</b><code>@a.Email</code></div>
+                    <form asp-action="DemoLogin" method="post" class="inline-form">
+                        <input type="hidden" name="email" value="@a.Email" />
+                        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+                        <button type="submit" class="btn btn-sm btn-primary" aria-label="Sign in as @a.FullName">Sign in</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

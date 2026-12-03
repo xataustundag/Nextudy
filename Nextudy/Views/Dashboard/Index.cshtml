@@ -1,0 +1,183 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var hour = LocalTime.ToLocal(nowUtc).Hour;
+    var greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    var isNew = Model.UpcomingSessionCount + Model.PendingTaskCount + Model.OverdueTaskCount + Model.CompletedTaskCount + Model.UpcomingExamCount + Model.UpcomingAssignmentCount == 0;
+}
+<section class="welcome">
+    <div>
+        <p class="eyebrow">@LocalTime.ToLocal(nowUtc).ToString("dddd, MMMM d")</p>
+        <h1 data-testid="welcome">@greeting, @Model.User.FirstName!</h1>
+        <p>
+            @if (isNew)
+            {
+                <text>Welcome to Nextudy. Start by joining a study session or adding your first task.</text>
+            }
+            else
+            {
+                <text>You have @Model.UpcomingSessionCount upcoming session@(Model.UpcomingSessionCount == 1 ? "" : "s"), @Model.PendingTaskCount pending task@(Model.PendingTaskCount == 1 ? "" : "s")@(Model.OverdueTaskCount > 0 ? $" and {Model.OverdueTaskCount} overdue" : "") and @Model.UpcomingExamCount exam@(Model.UpcomingExamCount == 1 ? "" : "s") in the next 30 days.</text>
+            }
+        </p>
+        <div class="actions">
+            <a class="btn btn-light" asp-controller="StudySessions" asp-action="Index">@Icons.Get("search") Find Study Sessions</a>
+            <a class="btn btn-ghost-light" asp-controller="StudySessions" asp-action="Create">@Icons.Get("plus") Create Study Session</a>
+            <a class="btn btn-ghost-light" asp-controller="Calendar" asp-action="Index">@Icons.Get("calendar") View Calendar</a>
+            <a class="btn btn-ghost-light" asp-controller="Tasks" asp-action="Create">@Icons.Get("task") Add Task</a>
+        </div>
+    </div>
+    <img src="~/images/nextudy-mascot.png" alt="" width="140" height="187" />
+</section>
+
+<div class="grid grid-4" data-testid="dashboard-stats">
+    <a class="stat blue" asp-controller="StudySessions" asp-action="Mine"><div class="value" data-testid="stat-sessions">@Model.UpcomingSessionCount</div><div class="label">Upcoming sessions</div></a>
+    <a class="stat" asp-controller="Tasks" asp-action="Index" asp-route-filter="pending"><div class="value" data-testid="stat-pending">@Model.PendingTaskCount</div><div class="label">Pending tasks</div></a>
+    <a class="stat red" asp-controller="Tasks" asp-action="Index" asp-route-filter="overdue"><div class="value" data-testid="stat-overdue">@Model.OverdueTaskCount</div><div class="label">Overdue tasks</div></a>
+    <a class="stat green" asp-controller="Tasks" asp-action="Index" asp-route-filter="completed"><div class="value" data-testid="stat-completed">@Model.CompletedTaskCount</div><div class="label">Completed tasks</div></a>
+</div>
+
+<div class="layout-main-side mt-3">
+    <div class="stack">
+        <section class="card">
+            <div class="card-header"><h2>My upcoming study sessions</h2><a asp-controller="StudySessions" asp-action="Mine">View all</a></div>
+            @if (Model.UpcomingSessions.Count == 0)
+            {
+                <div class="empty compact"><p>You haven't joined any upcoming sessions.</p><a class="btn btn-sm btn-primary" asp-controller="StudySessions" asp-action="Index">Find Study Sessions</a></div>
+            }
+            else
+            {
+                <ul class="list" data-testid="upcoming-sessions">
+                    @foreach (var c in Model.UpcomingSessions)
+                    {
+                        var local = LocalTime.ToLocal(c.Session.StartTimeUtc);
+                        var (label, css) = Display.Status(c.Status);
+                        <li class="list-item kind-session">
+                            <div class="date-chip"><small>@local.ToString("MMM")</small><b>@local.Day</b></div>
+                            <div class="main">
+                                <a class="title" asp-controller="StudySessions" asp-action="Details" asp-route-id="@c.Session.Id">@c.Session.Title</a>
+                                <span class="sub">@LocalTime.Friendly(c.Session.StartTimeUtc, nowUtc) · @c.Session.Location · @c.ParticipantCount/@c.Session.MaxParticipants students</span>
+                            </div>
+                            @if (c.IsOrganizer)
+                            {
+                                <span class="badge blue plain">Organizer</span>
+                            }
+                            else if (c.CanWithdraw)
+                            {
+                                <span class="badge green plain">✓ Joined</span>
+                                <form asp-controller="StudySessions" asp-action="Leave" asp-route-id="@c.Session.Id" method="post" class="inline-form"
+                                      data-confirm="Withdraw from &quot;@c.Session.Title&quot;?">
+                                    <input type="hidden" name="returnUrl" value="/Dashboard" />
+                                    <button type="submit" class="btn btn-sm btn-danger">Withdraw</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="badge @css">@label</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+
+        <section class="card">
+            <div class="card-header"><h2>Pending tasks</h2><a asp-controller="Tasks" asp-action="Index">All tasks</a></div>
+            @if (Model.PendingTasks.Count == 0)
+            {
+                <div class="empty compact"><p>No pending tasks. Nice work!</p><a class="btn btn-sm btn-primary" asp-controller="Tasks" asp-action="Create">Add Task</a></div>
+            }
+            else
+            {
+                <div class="card flush" style="box-shadow:none">
+                    @foreach (var t in Model.PendingTasks) { <partial name="~/Views/Tasks/_TaskRow.cshtml" model="t" /> }
+                </div>
+            }
+            @if (Model.RecentlyCompletedTasks.Count > 0)
+            {
+                <h3 class="mt-2 small muted">Recently completed</h3>
+                <ul class="list">
+                    @foreach (var t in Model.RecentlyCompletedTasks)
+                    {
+                        <li class="list-item"><span class="badge completed-task plain">✓</span><div class="main"><span class="title done">@t.Title</span><span class="sub">@t.Course · completed @(t.CompletedAtUtc is { } c ? LocalTime.Relative(c, nowUtc) : "")</span></div></li>
+                    }
+                </ul>
+            }
+        </section>
+
+        <div class="grid grid-2">
+            <section class="card">
+                <div class="card-header"><h2>Upcoming exams</h2><a asp-controller="Calendar" asp-action="CreateEvent" asp-route-type="Exam">+ Add</a></div>
+                @if (Model.UpcomingExams.Count == 0) { <div class="empty compact"><p>No exams in the next 30 days.</p></div> }
+                <ul class="list" data-testid="upcoming-exams">
+                    @foreach (var e in Model.UpcomingExams)
+                    {
+                        var l = LocalTime.ToLocal(e.StartTimeUtc);
+                        <li class="list-item kind-exam"><div class="date-chip"><small>@l.ToString("MMM")</small><b>@l.Day</b></div><div class="main"><a class="title" asp-controller="Calendar" asp-action="Event" asp-route-id="@e.Id">@e.Title</a><span class="sub">@l.ToString("ddd h:mm tt") · @LocalTime.Relative(e.StartTimeUtc, nowUtc)</span></div></li>
+                    }
+                </ul>
+            </section>
+            <section class="card">
+                <div class="card-header"><h2>Upcoming assignments</h2><a asp-controller="Calendar" asp-action="CreateEvent" asp-route-type="Assignment">+ Add</a></div>
+                @if (Model.UpcomingAssignments.Count == 0) { <div class="empty compact"><p>No assignments due in the next 30 days.</p></div> }
+                <ul class="list" data-testid="upcoming-assignments">
+                    @foreach (var e in Model.UpcomingAssignments)
+                    {
+                        var l = LocalTime.ToLocal(e.StartTimeUtc);
+                        <li class="list-item kind-assignment"><div class="date-chip"><small>@l.ToString("MMM")</small><b>@l.Day</b></div><div class="main"><a class="title" asp-controller="Calendar" asp-action="Event" asp-route-id="@e.Id">@e.Title</a><span class="sub">Due @l.ToString("ddd h:mm tt") · @LocalTime.Relative(e.StartTimeUtc, nowUtc)</span></div></li>
+                    }
+                </ul>
+            </section>
+        </div>
+    </div>
+
+    <aside class="stack">
+        <section class="card">
+            <div class="card-header"><h2>Reminders</h2><a asp-controller="Notifications" asp-action="Index">All (@Model.UnreadNotificationCount unread)</a></div>
+            @if (Model.Reminders.Count == 0)
+            {
+                <div class="empty compact"><p>No unread reminders.</p></div>
+            }
+            <ul class="list" data-testid="reminders">
+                @foreach (var n in Model.Reminders)
+                {
+                    <li class="list-item kind-@Display.NotificationKind(n.Type)">
+                        <span class="kind-dot"></span>
+                        <div class="main"><span class="title">@n.Title</span><span class="sub">@n.Message</span></div>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Activity summary</h2>
+            <div class="mt-2">
+                <div class="row between small"><b>Task completion</b><span>@Model.TaskCompletionPercent%</span></div>
+                <div class="progress mt-1"><i style="width:@(Model.TaskCompletionPercent)%"></i></div>
+            </div>
+            <dl class="kv mt-2">
+                <dt>Completed this week</dt><dd>@Model.TasksCompletedThisWeek task@(Model.TasksCompletedThisWeek == 1 ? "" : "s")</dd>
+                <dt>Sessions organized</dt><dd>@Model.SessionsOrganizedCount</dd>
+                <dt>Sessions attended</dt><dd>@Model.SessionsAttendedCount</dd>
+                <dt>Exams (30 days)</dt><dd>@Model.UpcomingExamCount</dd>
+                <dt>Assignments due</dt><dd>@Model.UpcomingAssignmentCount</dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <div class="card-header"><h2>Open sessions for you</h2><a asp-controller="StudySessions" asp-action="Index" asp-route-availability="open">Browse</a></div>
+            @if (Model.SuggestedSessions.Count == 0)
+            {
+                <div class="empty compact"><p>No open sessions right now.</p><a class="btn btn-sm btn-primary" asp-controller="StudySessions" asp-action="Create">Host one</a></div>
+            }
+            <ul class="list">
+                @foreach (var c in Model.SuggestedSessions)
+                {
+                    <li class="list-item">
+                        <div class="main"><a class="title" asp-controller="StudySessions" asp-action="Details" asp-route-id="@c.Session.Id">@c.Session.Title</a><span class="sub">@LocalTime.Friendly(c.Session.StartTimeUtc, nowUtc) · @c.SpotsLeft spot@(c.SpotsLeft == 1 ? "" : "s") left</span></div>
+                        <form asp-controller="StudySessions" asp-action="Join" asp-route-id="@c.Session.Id" method="post" class="inline-form" data-once><button class="btn btn-sm btn-primary" type="submit">Join</button></form>
+                    </li>
+                }
+            </ul>
+        </section>
+    </aside>
+</div>

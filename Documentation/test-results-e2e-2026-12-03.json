@@ -1,0 +1,307 @@
+{
+  "base": "http://localhost:5050",
+  "date": "2026-12-03T17:54:55.306Z",
+  "results": [
+    {
+      "id": "A1",
+      "area": "Access",
+      "name": "Home page loads with branding",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A2",
+      "area": "Access",
+      "name": "Public information pages load (About, How It Works, Rules, Privacy, Contact)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A3",
+      "area": "Access",
+      "name": "Protected page redirects to login when signed out",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "R1",
+      "area": "Accounts",
+      "name": "Register a new account and land on an empty dashboard",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "R2",
+      "area": "Accounts",
+      "name": "Duplicate email registration is rejected",
+      "status": "PASS",
+      "note": "An account with this email already exists. Try logging in instead."
+    },
+    {
+      "id": "R3",
+      "area": "Accounts",
+      "name": "Mismatched passwords show a validation message",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "L1",
+      "area": "Accounts",
+      "name": "Login page shows Demo Accounts panel (LocalDemo)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "L2",
+      "area": "Accounts",
+      "name": "Wrong password shows \"Invalid email or password.\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "L3",
+      "area": "Accounts",
+      "name": "Demo student logs in with email and password",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D1",
+      "area": "Dashboard",
+      "name": "Dashboard shows greeting, statistics and sections from the database",
+      "status": "PASS",
+      "note": "Greeting present"
+    },
+    {
+      "id": "S1",
+      "area": "Study sessions",
+      "name": "Browse upcoming sessions",
+      "status": "PASS",
+      "note": "16 cards"
+    },
+    {
+      "id": "S2",
+      "area": "Study sessions",
+      "name": "Keyword search (\"Database\")",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S3",
+      "area": "Study sessions",
+      "name": "Filter by availability = open",
+      "status": "PASS",
+      "note": "Filter applied without error"
+    },
+    {
+      "id": "S4",
+      "area": "Study sessions",
+      "name": "Full session shows Full status and no Join button",
+      "status": "PASS",
+      "note": "Trees & Graph Traversal Drill"
+    },
+    {
+      "id": "S5",
+      "area": "Study sessions",
+      "name": "Create a session (capacity 3) — organizer counted as first participant",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S6",
+      "area": "Study sessions",
+      "name": "Validation: end time before start time is rejected",
+      "status": "PASS",
+      "note": "End time must be later than the start time."
+    },
+    {
+      "id": "S7",
+      "area": "Study sessions",
+      "name": "Organizer can edit the session",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S8",
+      "area": "Study sessions",
+      "name": "Another student finds the session by search and joins it (2/3)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S9",
+      "area": "Study sessions",
+      "name": "Join button is no longer offered after joining (no double join)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S10",
+      "area": "Study sessions",
+      "name": "Withdraw frees the seat (1/3), then rejoin (2/3)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S11",
+      "area": "Study sessions",
+      "name": "My Sessions lists joined sessions",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S12",
+      "area": "Authorization",
+      "name": "Non-organizer opening Edit receives 403 Access denied",
+      "status": "PASS",
+      "note": "HTTP 403"
+    },
+    {
+      "id": "S13",
+      "area": "Errors",
+      "name": "Unknown page shows friendly 404 page",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T1",
+      "area": "Tasks",
+      "name": "Task list shows Pending / Overdue / Completed counts",
+      "status": "PASS",
+      "note": "overdue=1"
+    },
+    {
+      "id": "T2",
+      "area": "Tasks",
+      "name": "Create a task (High priority) -> Pending",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T3",
+      "area": "Tasks",
+      "name": "Mark task completed, then reopen",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T4",
+      "area": "Tasks",
+      "name": "Edit task",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T5",
+      "area": "Tasks",
+      "name": "Delete task",
+      "status": "PASS",
+      "note": "Task \"Prepare Software Engineering presentation\" was deleted.\n×"
+    },
+    {
+      "id": "C1",
+      "area": "Calendar",
+      "name": "Monthly calendar shows items and today indicator",
+      "status": "PASS",
+      "note": "62 linked items"
+    },
+    {
+      "id": "C2",
+      "area": "Calendar",
+      "name": "Next / previous month navigation",
+      "status": "PASS",
+      "note": "Academic calendar"
+    },
+    {
+      "id": "C3",
+      "area": "Calendar",
+      "name": "Create an Exam event",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "C4",
+      "area": "Calendar",
+      "name": "Open, edit and delete the event",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "C5",
+      "area": "Calendar",
+      "name": "Joined study session appears on the calendar",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "N1",
+      "area": "Notifications",
+      "name": "Notifications page lists reminders with unread badge",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "N2",
+      "area": "Notifications",
+      "name": "Mark all as read clears unread count",
+      "status": "PASS",
+      "note": "Unread tab: 0"
+    },
+    {
+      "id": "N3",
+      "area": "Notifications",
+      "name": "Organizer receives \"New participant\"; participant receives \"Session cancelled\" after organizer cancels",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "P1",
+      "area": "Profile",
+      "name": "Profile page shows statistics; update major persists",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "X1",
+      "area": "Persistence",
+      "name": "Joined (now cancelled) session still visible after a full reload",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "X2",
+      "area": "Navigation",
+      "name": "All primary navigation links respond 200",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "X3",
+      "area": "Accounts",
+      "name": "Log out returns to login page",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "M1",
+      "area": "UI",
+      "name": "Mobile width (390 px): no horizontal scrolling on main pages",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "Z1",
+      "area": "Offline",
+      "name": "No requests to external hosts during the run",
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "consoleErrors": [
+    "http://localhost:5050/Account/AccessDenied?ReturnUrl=%2FStudySessions%2FEdit%2F20 :: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "http://localhost:5050/StudySessions/Details/999999 :: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "http://localhost:5050/Calendar/Event/37 :: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "externalRequests": [],
+  "sessionTitle": "Software Engineering Final Review"
+}

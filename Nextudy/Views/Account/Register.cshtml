@@ -1,0 +1,50 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Sign up";
+    Layout = "_AuthLayout";
+}
+<header class="intro">
+    <h2>Create your account</h2>
+    <p>Join classmates and plan your next study session.</p>
+</header>
+<div class="mode-switch" aria-label="Account options">
+    <a asp-action="Login">Log in</a>
+    <a class="active" asp-action="Register" aria-current="page">Sign up</a>
+</div>
+
+<form asp-action="Register" method="post" novalidate data-testid="register-form">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <div class="field">
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName" autocomplete="name" placeholder="Your full name" />
+        <span asp-validation-for="FullName"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email" autocomplete="email" placeholder="you@university.edu" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Major"></label>
+        <input asp-for="Major" placeholder="e.g. Computer Science" />
+        <span asp-validation-for="Major"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Password"></label>
+        <div class="input-wrap">
+            <input asp-for="Password" autocomplete="new-password" placeholder="Create a password" aria-describedby="password-help" />
+            <button class="reveal" type="button" data-for="Password" aria-label="Show password">Show</button>
+        </div>
+        <p class="help" id="password-help">At least 8 characters with an uppercase letter, a lowercase letter and a number.</p>
+        <span asp-validation-for="Password"></span>
+    </div>
+    <div class="field">
+        <label asp-for="ConfirmPassword"></label>
+        <input asp-for="ConfirmPassword" autocomplete="new-password" placeholder="Repeat your password" />
+        <span asp-validation-for="ConfirmPassword"></span>
+    </div>
+    <button class="btn btn-primary btn-block mt-2" type="submit">Create account @Icons.Get("arrow")</button>
+</form>
+<p class="auth-secondary">Already have an account? <a asp-action="Login"><b>Log in</b></a></p>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

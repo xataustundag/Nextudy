@@ -1,0 +1,88 @@
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    string Active(string c, string? a = null) => controller == c && (a is null || action == a) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f9fd" />
+    <title>@(ViewData["Title"] is string t ? $"{t} · Nextudy" : "Nextudy — Study better, together")</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="wordmark" asp-controller="@(signedIn ? "Dashboard" : "Home")" asp-action="Index" aria-label="Nextudy home">next<span>udy</span></a>
+        @if (Demo.IsActive)
+        {
+            <span class="demo-flag" title="Running in the LocalDemo environment with fictional data">Local demo</span>
+        }
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">Menu ☰</button>
+        <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+            @if (signedIn)
+            {
+                <a class="@Active("Dashboard")" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                <a class="@Active("StudySessions", "Index")" asp-controller="StudySessions" asp-action="Index">Find Sessions</a>
+                <a class="@Active("StudySessions", "Mine")" asp-controller="StudySessions" asp-action="Mine">My Sessions</a>
+                <a class="@Active("Calendar")" asp-controller="Calendar" asp-action="Index">Calendar</a>
+                <a class="@Active("Tasks")" asp-controller="Tasks" asp-action="Index">Tasks</a>
+                <span class="nav-divider" aria-hidden="true"></span>
+                @await Component.InvokeAsync("NotificationBell")
+                <a class="@Active("Profile") user-chip" asp-controller="Profile" asp-action="Index" title="Your profile">@Icons.Get("user") <span>Profile</span></a>
+                <form class="inline-form" asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="nav-button">Log out</button>
+                </form>
+            }
+            else
+            {
+                <a class="@Active("Home", "Index")" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="@Active("Home", "HowItWorks")" asp-controller="Home" asp-action="HowItWorks">How It Works</a>
+                <a class="@Active("Home", "About")" asp-controller="Home" asp-action="About">About</a>
+                <a class="@Active("Account", "Login")" asp-controller="Account" asp-action="Login">Log in</a>
+                <a class="nav-signup" asp-controller="Account" asp-action="Register">Sign up</a>
+            }
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    @if (ViewData["FullBleed"] is true)
+    {
+        <partial name="_Alerts" />
+        @RenderBody()
+    }
+    else
+    {
+        <div class="container page">
+            <partial name="_Alerts" />
+            @RenderBody()
+        </div>
+    }
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div>
+            <a class="wordmark" asp-controller="Home" asp-action="Index">next<span>udy</span></a>
+            <p>Study sessions made for campus life. A Software Engineering course project at Cleveland State University.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+            <a asp-controller="Home" asp-action="About">About</a>
+            <a asp-controller="Home" asp-action="HowItWorks">How It Works</a>
+            <a asp-controller="Home" asp-action="Rules">Rules</a>
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <a asp-controller="Home" asp-action="Contact">Contact</a>
+        </nav>
+    </div>
+</footer>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

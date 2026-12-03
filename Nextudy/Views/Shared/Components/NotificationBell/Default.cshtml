@@ -1,0 +1,9 @@
+@model int
+<a class="bell @(ViewContext.RouteData.Values["controller"]?.ToString() == "Notifications" ? "active" : "")" asp-controller="Notifications" asp-action="Index"
+   title="Notifications" aria-label="Notifications, @Model unread">
+    @Icons.Get("bell") <span class="label-text">Alerts</span>
+    @if (Model > 0)
+    {
+        <span class="count" data-testid="unread-count">@(Model > 99 ? "99+" : Model.ToString())</span>
+    }
+</a>

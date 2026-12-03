@@ -1,0 +1,39 @@
+@model MySessionsViewModel
+@{ ViewData["Title"] = "My Sessions"; }
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Study sessions</p>
+        <h1>My sessions</h1>
+        <p>Sessions you organize and sessions you joined.</p>
+    </div>
+    <div class="row">
+        <a class="btn btn-secondary" asp-action="Index">Find Study Sessions</a>
+        <a class="btn btn-primary" asp-action="Create">@Icons.Get("plus") Create Study Session</a>
+    </div>
+</div>
+
+<h2 class="section-title">Organized by me <span class="muted small">(@Model.Organized.Count)</span></h2>
+@if (Model.Organized.Count == 0)
+{
+    <div class="card empty compact"><p>You are not organizing any upcoming sessions.</p><a class="btn btn-sm btn-primary" asp-action="Create">Create one</a></div>
+}
+else
+{
+    <div class="session-grid" data-testid="organized-sessions">@foreach (var c in Model.Organized) { <partial name="_SessionCard" model="c" /> }</div>
+}
+
+<h2 class="section-title mt-3">Joined <span class="muted small">(@Model.Joined.Count)</span></h2>
+@if (Model.Joined.Count == 0)
+{
+    <div class="card empty compact"><p>You haven't joined any upcoming sessions yet.</p><a class="btn btn-sm btn-primary" asp-action="Index">Find a session</a></div>
+}
+else
+{
+    <div class="session-grid" data-testid="joined-sessions">@foreach (var c in Model.Joined) { <partial name="_SessionCard" model="c" /> }</div>
+}
+
+@if (Model.Past.Count > 0)
+{
+    <h2 class="section-title mt-3">Past &amp; cancelled <span class="muted small">(@Model.Past.Count)</span></h2>
+    <div class="session-grid">@foreach (var c in Model.Past) { <partial name="_SessionCard" model="c" /> }</div>
+}

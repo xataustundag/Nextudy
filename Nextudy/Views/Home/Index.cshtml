@@ -1,0 +1,81 @@
+@{
+    ViewData["FullBleed"] = true;
+    var signedIn = User.Identity?.IsAuthenticated == true;
+}
+<section class="hero container">
+    <div class="hero-copy">
+        <p class="eyebrow">A better way to study</p>
+        <h1>Make progress feel <span>possible. Together.</span></h1>
+        <p class="hero-description">Find students in your classes, choose a study session that fits your schedule, and keep your tasks, exams and deadlines in one place.</p>
+        <div class="hero-actions">
+            @if (signedIn)
+            {
+                <a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index">Go to your dashboard</a>
+                <a class="text-link" asp-controller="StudySessions" asp-action="Index">Find a study session →</a>
+            }
+            else
+            {
+                <a class="btn btn-primary" asp-controller="Account" asp-action="Register">Find your study group</a>
+                <a class="text-link" asp-controller="Account" asp-action="Login">Log in →</a>
+            }
+        </div>
+    </div>
+    <div class="hero-scene" aria-label="Nextudy mascot and an example study session">
+        <div class="scene-circle" aria-hidden="true"></div>
+        <img class="hero-mascot" src="~/images/nextudy-mascot.png" alt="Nextudy's friendly blue fox mascot holding a study notebook" width="540" height="720" />
+        <div class="float-card">
+            <div class="row between"><span class="spark" aria-hidden="true">✦</span><span class="pill">CIS 493</span></div>
+            <strong>UML &amp; design patterns review</strong>
+            <p>Tomorrow · 4:00 PM · CSU Student Center</p>
+            <div class="card-bottom"><span>3 students joining</span><span>3 spots open</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section white-section">
+    <div class="container">
+        <div class="section-intro">
+            <p class="eyebrow">How Nextudy works</p>
+            <h2>From your class to a study group.</h2>
+            <p>Three small steps to a productive session with other students.</p>
+        </div>
+        <div class="grid grid-3">
+            <article class="step"><span>01</span><h3>Find your course</h3><p>Search sessions by title, subject or course and filter by date and open spots.</p></article>
+            <article class="step"><span>02</span><h3>Join or host a session</h3><p>See the time, campus location and remaining spots — or create your own session.</p></article>
+            <article class="step"><span>03</span><h3>Stay on track</h3><p>Your calendar, tasks and in-app reminders keep exams and deadlines in view.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="section tint-section">
+    <div class="container">
+        <div class="section-intro">
+            <p class="eyebrow">Everything for the semester</p>
+            <h2>One place for your academic schedule.</h2>
+        </div>
+        <div class="grid grid-4">
+            <article class="feature"><h3>Study sessions</h3><p>Create, browse, join and leave sessions with live participant counts.</p></article>
+            <article class="feature"><h3>Calendar</h3><p>Exams, assignments, task deadlines and your sessions on one monthly view.</p></article>
+            <article class="feature"><h3>Tasks</h3><p>Track pending, completed and overdue academic tasks.</p></article>
+            <article class="feature"><h3>Reminders</h3><p>In-app notifications for upcoming sessions, exams and deadlines.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="section white-section">
+    <div class="container cta-panel">
+        <div>
+            <p class="eyebrow">Make your next session happen</p>
+            <h2>Good studying starts together.</h2>
+            <p>Find a time, meet classmates, and make progress one session at a time.</p>
+        </div>
+        @if (signedIn)
+        {
+            <a class="btn btn-light" asp-controller="StudySessions" asp-action="Create">Create a session →</a>
+        }
+        else
+        {
+            <a class="btn btn-light" asp-controller="Account" asp-action="Register">Join Nextudy →</a>
+        }
+    </div>
+</section>
