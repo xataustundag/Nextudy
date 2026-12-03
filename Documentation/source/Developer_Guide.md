@@ -8,6 +8,7 @@ institution:
   - CIS 434 / CIS 534 / EEC 521 — Software Engineering, Fall 2026
 cover:
   - Version 1.0 — December 3, 2026
+  - "Team: Ata Yigit Uzay Ustundag (CSU ID 2746300) · Umut Mert Kutlu (CSU ID 2949341)"
   - Repository: github.com/xataustundag/Nextudy
   - "Applies to: ASP.NET Core MVC on .NET 10, Entity Framework Core 10, PostgreSQL 17"
 note: Editable source&#58; Documentation/source/Developer_Guide.md. Rebuild with Documentation/build (npm run build).

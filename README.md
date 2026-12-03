@@ -35,13 +35,12 @@ CIS 434 / CIS 534 / EEC 521 Software Engineering, Fall 2026, Cleveland State Uni
 
 ## Team
 
-| Member | Verified contribution |
+| Member | CSU ID |
 |---|---|
-| Ata Ustundag | Git author: initial ASP.NET Core MVC project, idea notes (`Ideas.md`), UI prototypes (`Nextudy/Prototype Views`) |
-| Umut Mert Kutlu | Git author: two "Update Nextudy files" commits |
-| *[Other team members and roles — to be completed by the team]* | |
+| Ata Yigit Uzay Ustundag | 2746300 |
+| Umut Mert Kutlu | 2949341 |
 
-Only contributions visible in the Git history are listed. The current implementation had not yet been committed when this README was written.
+Both members are in the same course section and group. Commit history: see the Project Report, section "Team Contributions".
 
 ---
 

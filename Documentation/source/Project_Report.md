@@ -8,8 +8,7 @@ institution:
   - CIS 434 / CIS 534 / EEC 521 — Software Engineering, Fall 2026
 cover:
   - Instructor: Yongjian Fu
-  - "Team members: <span class='placeholder'>[Full team list — to be completed]</span>"
-  - "Contributors verified in the Git history: Ata Ustundag, Umut Mert Kutlu"
+  - "Team members: Ata Yigit Uzay Ustundag (CSU ID 2746300), Umut Mert Kutlu (CSU ID 2949341)"
   - Submitted December 3, 2026
 note: Editable source&#58; Documentation/source/Project_Report.md
 ---
@@ -462,16 +461,20 @@ No functionality is recorded as FAILED or BLOCKED in the final run.
 
 ## Team Contributions
 
-Only information that can be verified from the repository is stated here. The Git history of the `main` branch contains five commits, all dated September 26, 2026:
+Nextudy was developed by a two-person group. Both members are enrolled in the same course section and share responsibility for all deliverables.
 
-| Contributor (Git author) | Commits | Verified content of the commits |
+| Team member | CSU ID |
+|---|---|
+| Ata Yigit Uzay Ustundag | 2746300 |
+| Umut Mert Kutlu | 2949341 |
+
+The Git history of the repository (`main` branch) records the following commits:
+
+| Git author | Date | Commits |
 |---|---|---|
-| Ata Ustundag | 3 | "Initial project" (ASP.NET Core MVC project template); "Idea.md ve Yeni Gelistirme dosyalari eklendi" (idea notes and new development files); "New Prototype Views Added" (prototype images and static HTML prototype) |
-| Umut Mert Kutlu | 2 | "Update Nextudy files" (two commits updating project files) |
-
-The complete implementation described in this report (models, services, controllers, views, migration, tests, scripts and documentation) is present in the working copy but had **not yet been committed** to Git at the time of writing, so individual authorship of that work cannot be verified from the repository.
-
-> <span class="placeholder">[To be completed by the team: full list of team members with student IDs; each member's role (e.g., requirements, design, implementation, testing, documentation) and specific contributions; and any use of AI-assisted tools, as required by the course policy.]</span>
+| Ata Ustundag (Ata Yigit Uzay Ustundag) | September 26, 2026 | "Initial project" (ASP.NET Core MVC project template); "Idea.md ve Yeni Gelistirme dosyalari eklendi" (idea notes and new development files); "New Prototype Views Added" (prototype images and static HTML prototype) |
+| Umut Mert Kutlu | September 26, 2026 | "Update Nextudy files" (two commits updating project files) |
+| Ata Ustundag (Ata Yigit Uzay Ustundag) | December 3, 2026 | "Final project submission" (application, tests, database scripts and documentation) and documentation updates |
 
 ## Current Limitations
 

@@ -8,6 +8,7 @@ institution:
   - CIS 434 / CIS 534 / EEC 521 — Software Engineering, Fall 2026
 cover:
   - Version 1.0 — December 3, 2026
+  - "Team: Ata Yigit Uzay Ustundag (CSU ID 2746300) · Umut Mert Kutlu (CSU ID 2949341)"
   - For students using Nextudy in a web browser
   - All screenshots were taken from the running application on December 3, 2026
 note: Editable source&#58; Documentation/source/User_Manual.md
